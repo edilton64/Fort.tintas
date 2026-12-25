@@ -1,11 +1,18 @@
-// Fort Tintas - service worker simples
-var CACHE = 'fort-tintas-v1';
+// Fort Tintas - service worker
+// Versao do cache: incrementar a cada mudanca forcada de atualizacao.
+// Ao mudar este arquivo, o navegador instala o novo service worker,
+// apaga os caches antigos e a pagina recarrega sozinha (controllerchange).
+var CACHE = 'fort-tintas-v2';
 var ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE).then(function (cache) { return cache.addAll(ARQUIVOS); })
-      .then(function () { return self.skipWaiting(); })
+    caches.open(CACHE).then(function (cache) {
+      // cache: 'reload' ignora o cache HTTP e busca os arquivos frescos
+      return cache.addAll(ARQUIVOS.map(function (url) {
+        return new Request(url, { cache: 'reload' });
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
@@ -22,10 +29,12 @@ self.addEventListener('activate', function (event) {
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
+  if (new URL(req.url).origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
-    // network-first: pagina sempre atualizada; cache so se estiver offline
+    // network-first de verdade: 'reload' ignora o cache HTTP do servidor,
+    // entao a pagina vem sempre atualizada; cache so se estiver offline
     event.respondWith(
-      fetch(req).then(function (resp) {
+      fetch(req.url, { cache: 'reload' }).then(function (resp) {
         var copia = resp.clone();
         caches.open(CACHE).then(function (cache) { cache.put('./index.html', copia); });
         return resp;

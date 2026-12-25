@@ -448,8 +448,28 @@
 <script>
 // Aplicativo instalavel (PWA)
 if ('serviceWorker' in navigator) {
+  // Quando um service worker novo assume o controle (atualizacao do app),
+  // recarrega a pagina uma unica vez para mostrar a versao nova.
+  var jaTinhaControle = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!jaTinhaControle) return;
+    try {
+      if (sessionStorage.getItem('ft-sw-recarregou')) return;
+      sessionStorage.setItem('ft-sw-recarregou', '1');
+    } catch (e) {}
+    window.location.reload();
+  });
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    // updateViaCache: 'none' faz o navegador sempre conferir o sw.js
+    // direto no servidor, sem usar copia guardada
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(function (reg) {
+        reg.update().catch(function () {});
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'visible') reg.update().catch(function () {});
+        });
+      })
+      .catch(function () {});
   });
 }
 (function () {
