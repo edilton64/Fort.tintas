@@ -27,6 +27,16 @@
   .beneficios strong { color:#ffb703; display:block; margin-bottom:6px; font-size:17px; }
   footer { background:#07142a; text-align:center; padding:28px 20px; color:#9db8dd; font-size:14px; }
   footer a { color:#ffb703; text-decoration:none; font-weight:700; }
+
+  .pat-intro { text-align:center; color:#cfe3ff; margin:-14px 0 20px; font-size:16px; }
+  #pat-busca { display:block; width:100%; max-width:560px; margin:0 auto 26px; padding:15px 20px; border-radius:30px; border:3px solid #e85d04; font-size:17px; outline:none; }
+  #pat-vazio { text-align:center; color:#ffb703; font-size:16px; margin-bottom:20px; }
+  .pat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+  .pat-card { background:#fff; color:#0b1e3a; border-radius:16px; padding:22px; text-align:left; }
+  .pat-card h3 { font-size:19px; margin-bottom:10px; color:#e85d04; }
+  .pat-card p { color:#333; font-size:14px; margin-bottom:10px; line-height:1.5; }
+  .pat-card ol { margin-left:18px; color:#333; font-size:14px; line-height:1.55; }
+  .pat-card li { margin-bottom:6px; }
 </style>
 </head>
 <body>
@@ -52,6 +62,112 @@
   </div>
 </section>
 
+
+<section id="patologias">
+  <h2>Problemas de pintura? Pesquise aqui 🔎</h2>
+  <p class="pat-intro">Digite o problema da sua parede — bolha, mofo, mancha, trinca — e veja a causa e a solução.</p>
+  <input id="pat-busca" type="search" placeholder="Ex.: bolha, mofo, mancha amarela, rachadura..." aria-label="Pesquisar problema de pintura">
+  <p id="pat-vazio" style="display:none;">Não encontramos esse problema na lista. Chama a gente no direct do Instagram que a gente te ajuda! 💬</p>
+  <div class="pat-grid" id="pat-grid">
+    <article class="pat-card" data-busca="umidade infiltracao molhado agua vazamento parede molhada chuva sereno maresia solo">
+      <h3>Umidade na parede</h3>
+      <p><strong>Causas:</strong> Umidade que vem de dentro para fora (infiltração, vazamento, umidade do solo, muro sem proteção) é a grande inimiga da pintura. Já a umidade de fora (chuva, sereno, maresia) a tinta em bom estado protege.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Antes de pintar, verifique se existe umidade no local.</li><li>Se houver umidade vindo de dentro, trate primeiro com impermeabilização adequada — pintar por cima não resolve.</li><li>Só pinte depois de eliminar a fonte da umidade e com a superfície seca.</li><li>Na dúvida, chame no direct que a gente indica o produto certo.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="bolha bolhas descascando descascamento soltando descolando estourando tinta soltando raspada massa">
+      <h3>Bolhas e descascamento</h3>
+      <p><strong>Causas:</strong> Reboco fraco soltando grãos; umidade ou infiltração; pintura antiga calcinada (soltando pó); pó, poeira, fuligem ou oleosidade sob a tinta; superfície muito lisa/com brilho sem lixamento; camada de massa muito fina (raspada de massa) em repinturas.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Aplique uma demão geral de água com rolo em toda a superfície, forçando o surgimento de mais bolhas, e remova todas elas.</li><li>Lixe toda a superfície e elimine o pó.</li><li>Aplique Suvinil Fundo Branco Fosco (base solvente) para isolar os resíduos e aguarde a secagem.</li><li>Nivele com Suvinil Massa Acrílica e repinte.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="trinca trincas rachadura rachaduras rachando parede rachada abertura">
+      <h3>Trincas (rachaduras)</h3>
+      <p><strong>Causas:</strong> Movimentações da estrutura por dilatações, trepidações e recalques do terreno. São rachaduras acima de 0,3 mm, com início e fim definidos, comuns perto de junções de paredes, lajes, cantos de janelas e portas, muros e muretas.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Abra a trinca em “V”.</li><li>Remova a pintura 10 cm de cada lado do eixo da trinca, tire o pó e aplique Suvinil Fundo Preparador.</li><li>Aplique Suvinil Selatrinca em 2 demãos, a segunda após 24 horas.</li><li>Impermeabilize com Suvinil Suviflex ou Suvinil Proteção Total.</li><li>Fixe tela de poliéster (10 a 20 cm de largura) com o mesmo produto.</li><li>Nivele com Suvinil Massa Acrílica ou Suvinil Texturatto Efeito Suave e repinte.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="fissura fissuras teia aranha mapa rachadurinha trinca fina craquelado">
+      <h3>Fissuras (teia de aranha)</h3>
+      <p><strong>Causas:</strong> Traço inadequado da argamassa (cimento, água, areia), camadas muito espessas ou cura acelerada. Têm aspecto de mapa ou teia de aranha, espessura de fio de cabelo, espalhadas pela parede ou muro.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Prepare a superfície: lixe e elimine partes soltas, pó, fuligem e sujeiras.</li><li>Aplique Suvinil Fundo Preparador; se necessário, nivele com Suvinil Massa Acrílica ou Suvinil Texturatto Efeito Suave.</li><li>Aplique 3 demãos de Suvinil Proteção Total na cor desejada.</li><li>Ou: 2 demãos de Suvinil Suviflex e depois 2 a 3 demãos de Suvinil Acrílico Fosco Completo ou outro Acrílico Premium Suvinil.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="mofo bolor fungo mancha escura verde preta encardido algas parede preta">
+      <h3>Mofo e bolor</h3>
+      <p><strong>Causas:</strong> Ambiente úmido, pouca luz natural, pouca ventilação, infiltração de umidade e superfície contaminada (reboco antigo, pintura sobre mofo sem tratamento). Manchas escuras acinzentadas, esverdeadas ou avermelhadas.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Elimine a causa: umidade e infiltrações.</li><li>Lave a superfície com hipoclorito de sódio (4% a 6% de cloro ativo) ou água sanitária diluída em partes iguais com água limpa.</li><li>Deixe agir por no mínimo 60 minutos; repita se necessário.</li><li>Enxágue ou passe pano umedecido para tirar o resíduo do cloro.</li><li>Aplique Suvinil Fundo Preparador; nivele com Suvinil Massa Acrílica ou Texturatto se precisar.</li><li>Aguarde a secagem completa e repinte.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="mancha preta manchas pretas escorrida fachada escura repele agua">
+      <h3>Manchas pretas escorridas</h3>
+      <p><strong>Causas:</strong> Tinta com resina elastomérica aplicada sobre massas/texturas com parafina ou aditivos repelentes à água; mastiques elásticos em reparo de trinca sem impermeabilização. Comum em fachadas.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Lixe com lixa grana 100 a 150, fosqueando toda a superfície.</li><li>Aplique 2 demãos de Suvinil Fundo Branco Fosco (base solvente) diluído a 20% com Suvinil Aguarrás, para isolar a pintura anterior. Aguarde a secagem.</li><li>Pinte com Suvinil Acrílico Premium no acabamento desejado.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="mancha aplicacao faixa rolo emenda retoque recorte marca rolo listra">
+      <h3>Manchas de aplicação (faixas do rolo)</h3>
+      <p><strong>Causas:</strong> Movimento inadequado do rolo espalhando a tinta de forma desigual; aplicação sob sol direto ou vento forte; ferramenta inadequada; diluição incorreta; retoques localizados; pintura sem fundo (selador/fundo preparador) para uniformizar a absorção.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Lixe levemente a superfície e elimine o pó.</li><li>Corrija a ferramenta, a técnica de aplicação, a preparação da superfície e a diluição — e repinte a área inteira (retoque quase sempre aparece).</li><li>Em texturas, pode ser preciso lixamento intenso, nivelamento com massa acrílica e reaplicação, respeitando diluição e intervalo entre demãos.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="mancha chuva pintura nova escorrida amarelada pegajosa extracao soluveis agua contato garoa sereno">
+      <h3>Manchas após chuva em pintura nova (extração de solúveis)</h3>
+      <p><strong>Causas:</strong> Contato com água em pintura recém-feita (até 30 dias): chuva fraca ou parcial, garoa/sereno intenso, condensação (banheiro, varanda) ou lavagem desigual logo após pintar. Manchas escorridas, às vezes com brilho, tom amarelado e pegajosidade.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Assim que notar, lave toda a superfície com água, de cima para baixo, formando uma cortina de água que molhe por completo. Não precisa esfregar.</li><li>É normal fazer espuma: é sinal de que as manchas estão saindo.</li><li>Essa lavagem não altera a resistência, a durabilidade nem a cor da tinta.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="nevoa esbranquicada mancha branca po fino volta parede branca">
+      <h3>Névoa esbranquiçada (mancha branca que volta)</h3>
+      <p><strong>Causas:</strong> Formação de névoa esbranquiçada de pó fino sobre a pintura: some ao passar pano úmido, mas volta em horas ou dias. Estudos indicam relação com componentes das argamassas de revestimento (cimento, cal, areia), ainda sem causa totalmente determinada.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Limpe as paredes com pano úmido e deixe secar completamente por pelo menos 24 horas.</li><li>Aplique uma demão de Suvinil Fundo Branco Fosco diluído a 20% com Suvinil Aguarrás em toda a superfície.</li><li>Repinte.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="mancha amarela amarelada oleo gordura nicotina ferrugem cera oleosidade cozinha fumaca">
+      <h3>Manchas amareladas (óleo, gordura, nicotina)</h3>
+      <p><strong>Causas:</strong> Contaminantes que migram para a nova pintura: óleo desmoldante do gesso, ferrugem, nicotina, cera, gordura e oleosidade. Tinta base água não cobre — a mancha volta. Comum em tetos, alvenaria, madeira e emendas de forro de gesso.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Se houver problema de secagem no esmalte, remova toda a camada.</li><li>Aplique uma demão de Suvinil Esmalte Fosco Branco ou Suvinil Fundo Branco Fosco, diluídos a 20% com Suvinil Aguarrás. Aguarde a secagem.</li><li>Corrija imperfeições com Suvinil Massa Corrida, Massa Acrílica ou Massa para Madeira.</li><li>Pinte com o mesmo acabamento utilizado.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="brilho excessivo lisa vitrificada aderencia cobertura gesso cal fino escorregando">
+      <h3>Brilho excessivo / parede muito lisa</h3>
+      <p><strong>Causas:</strong> Superfície com brilho excessivo ou muito lisa (sem porosidade): fundo preparador vitrificado, gesso corrido muito compactado, cal fino. Causa falta de aderência, baixa cobertura e acabamento manchado.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Lixe com lixa grana 100 a 150, fosqueando toda a superfície.</li><li>Ou aplique Suvinil Fundo Branco Fosco, Suvinil Esmalte Sintético Fosco ou Suvinil Fundo Seca Rápido para isolar e melhorar a aderência. Aguarde a secagem.</li><li>Nivele com Suvinil Massa Acrílica.</li><li>Pinte com o mesmo acabamento utilizado.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="secagem lenta nao seca pegajoso esmalte verniz grudento demora secar">
+      <h3>Esmalte que não seca (secagem lenta)</h3>
+      <p><strong>Causas:</strong> Contaminantes na superfície: óleos, graxas, resíduos de removedores, ceras, lustra-móveis; e a seiva (resina natural) de madeiras como peroba, ipê, sucupira, maçaranduba e vinhático. O esmalte demora a secar e fica fosco e pegajoso em alguns pontos.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Remova toda a pintura (espátula, escova de aço, lixa ou removedor pastoso) e elimine os resíduos do removedor com tíner de limpeza.</li><li>Finalize a limpeza com solução desengraxante.</li><li>Em madeiras com “nós”, encharque com tíner para sintéticos ou nitrocelulose para eliminar a seiva; uma nova lavagem com etanol, secando 24 horas, garante a remoção.</li><li>Repinte respeitando diluição, diluente e intervalo entre demãos.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="esmalte amarelado branco amarelo porta janela amarelecimento sintetico">
+      <h3>Esmalte branco amarelado</h3>
+      <p><strong>Causas:</strong> Todos os esmaltes base solvente no Brasil amarelam com o tempo por causa do óleo de soja da resina — e a falta de luminosidade no ambiente acelera. Aparece mais em cores claras e branco, em locais com pouca luz.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Lixe com lixa grana 220, fosqueando toda a superfície.</li><li>Remova o pó por completo com pano umedecido com aguarrás.</li><li>Acabe com Suvinil Esmalte + Prático + Sustentável (base água), que não amarelece.</li><li>Ou com Suvinil Esmalte Sempre Branco (base solvente), o único base solvente que não fica amarelado.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="enrugamento enrugada rugosa esmalte verniz pele laranja">
+      <h3>Enrugamento da pintura</h3>
+      <p><strong>Causas:</strong> Solventes inadequados (tíner, querosene, gasolina) e catalisadores na pistola; acúmulo de produto em cantos; aplicação sem diluição; nova demão sobre outra ainda mole, sem aguardar a secagem. A pintura fica enrugada, como se algo tivesse pressionado o filme ainda mole.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Remova toda a pintura (espátula, escova de aço, lixa ou removedor pastoso) e elimine os resíduos do removedor com tíner de limpeza.</li><li>Finalize a limpeza com solução desengraxante.</li><li>Repinte respeitando diluição, diluente e intervalo entre demãos.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="cratera crateras furinho furinhos orificio esmalte verniz olho peixe">
+      <h3>Crateras (furinhos na pintura)</h3>
+      <p><strong>Causas:</strong> Contaminantes — óleos, graxas, spray, silicone, cera e gordura — que impedem a tinta de se espalhar e formar uma película homogênea. Pequenos orifícios logo após a aplicação, prejudicando cobertura, acabamento e aderência.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Remova toda a pintura (espátula, escova de aço, lixa ou removedor pastoso) e elimine os resíduos do removedor com tíner de limpeza.</li><li>Finalize a limpeza com solução desengraxante.</li><li>Repinte respeitando diluição, diluente e intervalo entre demãos.</li></ol>
+    </article>
+    <article class="pat-card" data-busca="tonalidade cor diferente diferenca cor retoque mancha cor parede duas cores">
+      <h3>Diferença de tonalidade (cor diferente na parede)</h3>
+      <p><strong>Causas:</strong> Diferenças de iluminação, de textura da superfície e de brilho (fosco/acetinado/brilhante); retoques e recortes; continuação da pintura com embalagem diferente; ferramenta (rolo x trincha), diluição e número de demãos diferentes.</p>
+      <p><strong>Como resolver:</strong></p>
+      <ol><li>Primeiro identifique se a diferença não vem de iluminação, textura ou brilho.</li><li>Havendo tinta líquida, faça teste comparativo contra a tarja do catálogo: pelo menos 2 demãos em no mínimo 1 m², deixando secar completamente.</li><li>Sem tinta líquida, compare a superfície pintada e os restos secos das embalagens com a tarja do catálogo.</li><li>Constatando diferença, anote os dados do produto e fale com a gente no direct.</li></ol>
+    </article>
+  </div>
+</section>
+
 <section>
   <h2>Por que comprar na Fort Tintas?</h2>
   <div class="beneficios">
@@ -66,5 +182,29 @@
   <p><strong>FORT TINTAS</strong> — sua loja de tintas em São Paulo e Guarulhos</p>
   <p style="margin-top:8px;">Siga a gente: <a href="https://www.instagram.com/fort.tintas64" target="_blank">@fort.tintas64</a></p>
 </footer>
+
+<script>
+(function () {
+  var input = document.getElementById('pat-busca');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.pat-card'));
+  var vazio = document.getElementById('pat-vazio');
+  function norm(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  cards.forEach(function (c) {
+    c._texto = norm(c.textContent + ' ' + (c.getAttribute('data-busca') || ''));
+  });
+  input.addEventListener('input', function () {
+    var termos = norm(input.value).split(/\s+/).filter(Boolean);
+    var visiveis = 0;
+    cards.forEach(function (c) {
+      var ok = termos.every(function (t) { return c._texto.indexOf(t) !== -1; });
+      c.style.display = ok ? '' : 'none';
+      if (ok) visiveis++;
+    });
+    vazio.style.display = visiveis === 0 ? 'block' : 'none';
+  });
+})();
+</script>
 </body>
 </html>
