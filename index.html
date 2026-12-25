@@ -44,6 +44,20 @@
   .marcas p { color:#cfe3ff; font-size:15px; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
   .marcas .logos { display:flex; gap:18px; justify-content:center; align-items:center; flex-wrap:wrap; }
   .marcas img { height:52px; border-radius:12px; }
+
+  .calc-intro { text-align:center; color:#cfe3ff; margin:-14px 0 22px; font-size:16px; }
+  .calc-box { background:#fff; color:#0b1e3a; border-radius:18px; padding:26px; max-width:780px; margin:0 auto; box-shadow:0 10px 30px rgba(0,0,0,.18); }
+  .calc-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  .calc-field label { display:block; font-weight:700; margin-bottom:7px; font-size:15px; }
+  .calc-field input, .calc-field select { width:100%; padding:13px 14px; border:2px solid #c9d8ee; border-radius:12px; font-size:16px; color:#0b1e3a; background:#fff; outline:none; }
+  .calc-field input:focus, .calc-field select:focus { border-color:#e85d04; }
+  .calc-wide { grid-column:1 / -1; }
+  .calc-btn { display:block; width:100%; margin-top:20px; padding:15px 20px; border:0; border-radius:30px; background:#e85d04; color:#fff; font-size:18px; font-weight:800; cursor:pointer; }
+  .calc-btn:hover { background:#cf5203; }
+  .calc-result { margin-top:20px; background:#eef5ff; border:2px solid #c9d8ee; border-radius:14px; padding:18px; line-height:1.65; font-size:16px; }
+  .calc-result strong { color:#e85d04; }
+  .calc-note { margin-top:12px; color:#555; font-size:14px; line-height:1.5; }
+  @media (max-width:640px) { .calc-grid { grid-template-columns:1fr; } .calc-box { padding:20px; } }
 </style>
 </head>
 <body>
@@ -78,6 +92,47 @@
   </div>
 </section>
 
+
+
+<section id="calculadora">
+  <h2>Calculadora de tinta 🧮</h2>
+  <p class="calc-intro">Coloque as medidas da parede e descubra quantas latas você precisa.</p>
+  <div class="calc-box">
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label for="calc-largura">Largura da parede (m)</label>
+        <input id="calc-largura" type="text" inputmode="decimal" placeholder="Ex.: 4" autocomplete="off">
+      </div>
+      <div class="calc-field">
+        <label for="calc-altura">Altura da parede (m)</label>
+        <input id="calc-altura" type="text" inputmode="decimal" placeholder="Ex.: 2,7" autocomplete="off">
+      </div>
+      <div class="calc-field">
+        <label for="calc-paredes">Número de paredes iguais</label>
+        <input id="calc-paredes" type="text" inputmode="numeric" value="1" autocomplete="off">
+      </div>
+      <div class="calc-field">
+        <label for="calc-demaos">Número de demãos</label>
+        <input id="calc-demaos" type="text" inputmode="numeric" value="2" autocomplete="off">
+      </div>
+      <div class="calc-field calc-wide">
+        <label for="calc-produto">Produto</label>
+        <select id="calc-produto">
+          <option value="essencial">Glasu! Pintura Essencial 18L — rende até 70 m² por demão — R$179,90</option>
+          <option value="maxima">Glasu! Máxima Eficiência 20L — rende até 122 m² por demão — R$289,90</option>
+          <option value="outra">Outra tinta (rendimento da lata)</option>
+        </select>
+      </div>
+      <div class="calc-field calc-wide" id="calc-rendimento-wrap" style="display:none;">
+        <label for="calc-rendimento">Rendimento da sua lata (m² por demão)</label>
+        <input id="calc-rendimento" type="text" inputmode="decimal" placeholder="Ex.: 50" autocomplete="off">
+      </div>
+    </div>
+    <button class="calc-btn" id="calc-btn" type="button">Calcular</button>
+    <div class="calc-result" id="calc-result" aria-live="polite">Preencha as medidas e toque em <strong>Calcular</strong>.</div>
+    <p class="calc-note">É uma estimativa — o rendimento varia conforme a parede; chama no direct pra fechar o orçamento.</p>
+  </div>
+</section>
 
 <section id="especialista" style="text-align:center;">
   <h2>Especialista em Tintas</h2>
@@ -226,6 +281,87 @@
     });
     vazio.style.display = visiveis === 0 ? 'block' : 'none';
   });
+})();
+</script>
+
+<script>
+(function () {
+  var produtos = {
+    essencial: { nome: 'Glasu! Pintura Essencial 18L', rendimento: 70, preco: 179.90 },
+    maxima: { nome: 'Glasu! Máxima Eficiência 20L', rendimento: 122, preco: 289.90 }
+  };
+  var largura = document.getElementById('calc-largura');
+  var altura = document.getElementById('calc-altura');
+  var paredes = document.getElementById('calc-paredes');
+  var demaos = document.getElementById('calc-demaos');
+  var produto = document.getElementById('calc-produto');
+  var rendimentoWrap = document.getElementById('calc-rendimento-wrap');
+  var rendimentoInput = document.getElementById('calc-rendimento');
+  var resultado = document.getElementById('calc-result');
+  var botao = document.getElementById('calc-btn');
+
+  function numero(valor) {
+    var texto = String(valor || '').trim().replace(/\s+/g, '').replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(texto)) return NaN;
+    return parseFloat(texto);
+  }
+  function inteiroPositivo(valor) {
+    var n = numero(valor);
+    return Number.isInteger(n) && n > 0 ? n : NaN;
+  }
+  function formatarArea(n) {
+    return n.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function formatarPreco(n) {
+    return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+  function atualizarRendimento() {
+    rendimentoWrap.style.display = produto.value === 'outra' ? 'block' : 'none';
+  }
+  function calcular(mostrarErro) {
+    atualizarRendimento();
+    var l = numero(largura.value);
+    var a = numero(altura.value);
+    var qtdParedes = inteiroPositivo(paredes.value);
+    var qtdDemaos = inteiroPositivo(demaos.value);
+    var rendimento;
+    var preco = null;
+    var nome;
+
+    if (produto.value === 'outra') {
+      rendimento = numero(rendimentoInput.value);
+      nome = 'a tinta escolhida';
+    } else {
+      rendimento = produtos[produto.value].rendimento;
+      preco = produtos[produto.value].preco;
+      nome = produtos[produto.value].nome;
+    }
+
+    if (!(l > 0) || !(a > 0) || !(qtdParedes > 0) || !(qtdDemaos > 0) || !(rendimento > 0)) {
+      if (mostrarErro) {
+        resultado.innerHTML = 'Confira os campos: use números maiores que zero. Para medidas quebradas, pode usar vírgula — por exemplo, <strong>2,7</strong>.';
+      }
+      return;
+    }
+
+    var area = l * a * qtdParedes;
+    var areaComDemaos = area * qtdDemaos;
+    var latas = Math.ceil((areaComDemaos / rendimento) - 1e-9);
+    var texto = 'Área total: <strong>' + formatarArea(area) + ' m²</strong><br>' +
+      'Área com ' + qtdDemaos + (qtdDemaos === 1 ? ' demão' : ' demãos') + ': <strong>' + formatarArea(areaComDemaos) + ' m²</strong><br>' +
+      'Você precisa de <strong>' + latas + (latas === 1 ? ' lata' : ' latas') + '</strong> de ' + nome + '.';
+    if (preco !== null) {
+      texto += '<br>Preço total estimado: <strong>' + formatarPreco(latas * preco) + '</strong>';
+    }
+    resultado.innerHTML = texto;
+  }
+
+  [largura, altura, paredes, demaos, rendimentoInput].forEach(function (campo) {
+    campo.addEventListener('input', function () { calcular(false); });
+  });
+  produto.addEventListener('change', function () { calcular(false); });
+  botao.addEventListener('click', function () { calcular(true); });
+  atualizarRendimento();
 })();
 </script>
 </body>
