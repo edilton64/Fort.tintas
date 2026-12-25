@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fort Tintas — Loja de Tintas em São Paulo e Guarulhos</title>
 <meta name="description" content="Fort Tintas: Suvinil e Glasu! com os melhores preços em São Paulo e Guarulhos. Chama no direct e pede seu orçamento.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1e3a">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
   body { background:#0b1e3a; color:#fff; }
@@ -255,6 +260,10 @@
   </div>
 </section>
 
+<section id="instalar-app" style="text-align:center;">
+  <button id="btn-instalar" type="button" style="background:#e85d04;color:#fff;border:none;padding:16px 34px;border-radius:30px;font-weight:800;font-size:18px;cursor:pointer;">📱 Instalar o aplicativo da Fort Tintas</button>
+  <p id="instalar-ajuda" style="display:none;color:#cfe3ff;margin-top:14px;font-size:16px;">No Chrome do celular, toca no menu <strong>⋮</strong> (canto de cima) e depois em <strong>“Instalar aplicativo”</strong> ou <strong>“Adicionar à tela inicial”</strong>.</p>
+</section>
 <footer>
   <p><strong>FORT TINTAS</strong> — sua loja de tintas em São Paulo e Guarulhos</p>
   <p style="margin-top:8px;">Siga a gente: <a href="https://www.instagram.com/fort.tintas64" target="_blank">@fort.tintas64</a></p>
@@ -362,6 +371,40 @@
   produto.addEventListener('change', function () { calcular(false); });
   botao.addEventListener('click', function () { calcular(true); });
   atualizarRendimento();
+})();
+</script>
+<script>
+// Aplicativo instalavel (PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+(function () {
+  var deferredPrompt = null;
+  var btn = document.getElementById('btn-instalar');
+  var ajuda = document.getElementById('instalar-ajuda');
+  var secao = document.getElementById('instalar-app');
+  if (!btn) return;
+  if (window.matchMedia('(display-mode: standalone)').matches) {
+    if (secao) secao.style.display = 'none';
+    return;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    if (secao) secao.style.display = 'none';
+  });
+  btn.addEventListener('click', function () {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+    } else if (ajuda) {
+      ajuda.style.display = 'block';
+    }
+  });
 })();
 </script>
 </body>
