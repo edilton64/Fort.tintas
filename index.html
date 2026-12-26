@@ -25,6 +25,10 @@
   .slogan { color:#ffb703; font-size:20px; margin-top:8px; font-weight:600; }
   .sub { color:#cfe3ff; margin-top:10px; font-size:16px; }
   .cta { display:inline-block; margin-top:24px; background:#e85d04; color:#fff; padding:14px 32px; border-radius:30px; text-decoration:none; font-weight:700; font-size:17px; }
+  .btn-compartilhar { display:inline-flex; align-items:center; gap:9px; margin-top:14px; background:#ffb703; color:#0b1e3a; border:none; padding:13px 30px; border-radius:30px; font-weight:800; font-size:17px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+  .btn-compartilhar:active { background:#e8a503; }
+  .btn-compartilhar svg { flex:0 0 auto; }
+  #compartilhar-aviso { color:#ffb703; font-size:15px; font-weight:700; margin-top:12px; min-height:20px; }
   section { max-width:1000px; margin:0 auto; padding:40px 20px; }
   h2 { text-align:center; font-size:30px; margin-bottom:28px; color:#ffb703; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
@@ -177,6 +181,8 @@
   <p class="slogan">🎨 A loja de quem faz acontecer</p>
   <p class="sub">Suvinil e Glasu! com os melhores preços — São Paulo e Guarulhos</p>
   <a class="cta" href="https://www.instagram.com/fort.tintas64" target="_blank">💬 Chama no direct e pede seu orçamento</a>
+  <br><button class="btn-compartilhar" id="btn-compartilhar" type="button" aria-label="Compartilhar o aplicativo da Fort Tintas"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0b1e3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="#0b1e3a" stroke="none"/><circle cx="6" cy="12" r="3" fill="#0b1e3a" stroke="none"/><circle cx="18" cy="19" r="3" fill="#0b1e3a" stroke="none"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4"/></svg> Compartilhar</button>
+  <p id="compartilhar-aviso" aria-live="polite"></p>
 </header>
 <div class="busca-topo" role="search">
   <label for="db-busca-topo">Pesquisar no banco de dados Suvinil</label>
@@ -798,6 +804,47 @@ if ('serviceWorker' in navigator) {
     });
   }
   filtrar();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('btn-compartilhar');
+  var aviso = document.getElementById('compartilhar-aviso');
+  if (!btn) return;
+  var titulo = 'Fort Tintas — Clube de Seguidores 🎨';
+  var texto = 'Conhece o aplicativo da Fort Tintas? Paleta de cores, preços e calculadora de tinta — exclusivo para seguidores! Segue @fort.tintas64 e pega a senha no direct 🔐';
+  var url = 'https://edilton64.github.io/Fort.tintas/';
+  function mostrarAviso(msg) {
+    if (!aviso) return;
+    aviso.textContent = msg;
+    setTimeout(function () { aviso.textContent = ''; }, 4000);
+  }
+  function copiar() {
+    var completo = texto + ' ' + url;
+    function ok() { mostrarAviso('Link copiado! É só colar e enviar 💬'); }
+    function falhou() { mostrarAviso(url); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(completo).then(ok, falhou);
+    } else {
+      var campo = document.createElement('textarea');
+      campo.value = completo;
+      campo.style.position = 'fixed';
+      campo.style.opacity = '0';
+      document.body.appendChild(campo);
+      campo.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { falhou(); }
+      document.body.removeChild(campo);
+    }
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: titulo, text: texto, url: url }).catch(function (e) {
+        if (e && e.name !== 'AbortError') copiar();
+      });
+    } else {
+      copiar();
+    }
+  });
 })();
 </script>
 </body>
