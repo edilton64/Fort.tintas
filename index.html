@@ -219,6 +219,123 @@
 
 
 
+
+<section id="paleta-cores">
+  <style>
+    .pal-intro { text-align:center; color:#cfe3ff; margin:-14px 0 20px; font-size:16px; line-height:1.55; }
+    #pal-busca { display:block; width:100%; max-width:560px; margin:0 auto 18px; padding:15px 20px; border-radius:30px; border:3px solid #e85d04; font-size:17px; outline:none; }
+    .pal-familias { display:flex; gap:10px; overflow-x:auto; padding:4px 2px 14px; margin:0 auto 6px; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
+    .pal-chip { flex:0 0 auto; border:2px solid #ffb703; background:#fff; color:#0b1e3a; border-radius:999px; padding:10px 16px; font-size:15px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+    .pal-chip .pal-ponto { width:16px; height:16px; border-radius:50%; border:1px solid rgba(0,0,0,.25); display:inline-block; }
+    .pal-chip:hover, .pal-chip:focus-visible { border-color:#e85d04; outline:none; }
+    .pal-chip.ativo { background:#e85d04; border-color:#e85d04; color:#fff; }
+    #pal-contagem { text-align:center; color:#cfe3ff; font-size:15px; margin:0 0 16px; }
+    #pal-vazio { text-align:center; color:#ffb703; font-size:16px; margin-bottom:20px; }
+    .pal-escolhida { display:flex; gap:16px; align-items:center; background:#123a6e; border:2px solid #2b5b96; border-radius:18px; padding:16px; max-width:760px; margin:0 auto 22px; }
+    #pal-escolhida-amostra { flex:0 0 92px; height:92px; border-radius:14px; border:2px solid rgba(255,255,255,.65); background:#f2d24b; }
+    .pal-escolhida-info { flex:1; min-width:0; }
+    #pal-escolhida-nome { font-size:24px; font-weight:900; color:#fff; line-height:1.2; }
+    #pal-escolhida-familia { color:#ffb703; font-weight:800; font-size:14px; letter-spacing:.6px; text-transform:uppercase; margin:4px 0 12px; }
+    .pal-cta { display:inline-block; background:#e85d04; color:#fff; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:800; font-size:16px; }
+    .pal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:12px; }
+    .pal-cor { border:0; border-radius:14px; min-height:104px; padding:12px 10px; cursor:pointer; font:inherit; display:flex; align-items:flex-end; text-align:left; box-shadow:inset 0 0 0 1px rgba(0,0,0,.14); }
+    .pal-cor span { font-size:14px; font-weight:800; line-height:1.25; }
+    .pal-cor.selecionada { outline:4px solid #ffb703; outline-offset:2px; }
+    .pal-aviso { text-align:center; color:#cfe3ff; font-size:15px; line-height:1.6; margin:22px auto 0; max-width:760px; }
+    .pal-aviso strong { color:#ffb703; }
+    @media (max-width:560px) { .pal-escolhida { flex-direction:column; text-align:center; } #pal-escolhida-amostra { flex-basis:auto; width:100%; height:76px; } }
+  </style>
+  <h2>Paleta de Cores 🎨</h2>
+  <p class="pal-intro">Benefício do clube: escolha a cor da sua parede aqui no aplicativo, por família ou pelo nome. Tocou na cor, chama no direct que a gente prepara seu orçamento.</p>
+  <input id="pal-busca" type="search" placeholder="🔎 Buscar cor pelo nome..." aria-label="Buscar cor pelo nome" autocomplete="off" enterkeyhint="search">
+  <div class="pal-familias" id="pal-familias" role="group" aria-label="Famílias de cores"></div>
+  <p id="pal-contagem" aria-live="polite"></p>
+  <div class="pal-escolhida" aria-live="polite">
+    <div id="pal-escolhida-amostra"></div>
+    <div class="pal-escolhida-info">
+      <div id="pal-escolhida-nome">Toque numa cor</div>
+      <div id="pal-escolhida-familia">Paleta Suvinil e Glasu!</div>
+      <a class="pal-cta" href="https://www.instagram.com/fort.tintas64" target="_blank" rel="noopener">Quero essa cor — chama no direct 💬</a>
+    </div>
+  </div>
+  <p id="pal-vazio" style="display:none;">Não achei essa cor por aqui. Tenta outro nome ou chama no direct que a gente encontra pra você 💬</p>
+  <div class="pal-grid" id="pal-grid"></div>
+  <p class="pal-aviso">As cores na tela são uma referência — a cor real pode variar. Teste antes com o <strong>Teste Sua Cor por R$23,90</strong> 💬</p>
+  <script>
+  (function () {
+    var CORES = [["Suspiro Caseiro", "Amarelos", "#f3ecd9"], ["Espuma de Leite", "Amarelos", "#f6efdc"], ["Vinho Frisante", "Amarelos", "#efe6c4"], ["Sândalo", "Amarelos", "#c2a878"], ["Despertar", "Amarelos", "#f7ecc8"], ["Luzes da Cidade", "Amarelos", "#f3e5b8"], ["Luz do Sol", "Amarelos", "#ecdcab"], ["Rio Nilo", "Amarelos", "#b39b6d"], ["Carinho Especial", "Amarelos", "#f6e3a1"], ["Gengibre", "Amarelos", "#ecd28f"], ["Grão de Areia", "Amarelos", "#cbb877"], ["Cabana do Mato", "Amarelos", "#a68d54"], ["Pitaia Colombiana", "Amarelos", "#f4dc8e"], ["Cobogó", "Amarelos", "#e9cd78"], ["Biscoito de Mel", "Amarelos", "#c9a94f"], ["Mostarda Escura", "Amarelos", "#9a7d2e"], ["Acácia-mimosa", "Amarelos", "#f2d24b"], ["Banana", "Amarelos", "#e8c53a"], ["Jasmim-dourado", "Amarelos", "#c39a2b"], ["Olho de Tigre", "Amarelos", "#8a6d1f"], ["Brilho Quente", "Amarelos", "#f7c948"], ["Canário", "Amarelos", "#f2c230"], ["Limão-siciliano", "Amarelos", "#d9a91e"], ["Brejo Seco", "Amarelos", "#7d6414"], ["Quindim", "Amarelos", "#f9b233"], ["Mostarda Picante", "Amarelos", "#eda91f"], ["Abelha", "Amarelos", "#c98f12"], ["Farda Militar", "Amarelos", "#6e5a1e"], ["Margarida Primavera", "Amarelos", "#f5a623"], ["Mostarda Americana", "Amarelos", "#e08e0b"], ["Creme de Ervilha", "Amarelos", "#b57e10"], ["Lentilha", "Amarelos", "#8a6d3b"], ["Topázio Amarelo", "Amarelos", "#e6a817"], ["Amarelo Ouro", "Amarelos", "#d99a06"], ["Luz de Inverno", "Amarelos", "#f0d98c"], ["Amarelo Real", "Amarelos", "#e3b505"], ["Brioche", "Laranjas", "#f2d3ac"], ["Cacharrel", "Laranjas", "#eec39a"], ["Sorvete de Mamão", "Laranjas", "#f6b17a"], ["Doce de Damasco", "Laranjas", "#f2a65a"], ["Doce Mandarim", "Laranjas", "#f08c3c"], ["Alaranjado Vintage", "Laranjas", "#d97742"], ["Carnaval", "Laranjas", "#f26d21"], ["Brasa", "Laranjas", "#d94f1e"], ["Bronze", "Laranjas", "#a9713f"], ["Calda de Maple", "Laranjas", "#9c5a2e"], ["Páprica", "Laranjas", "#b84a2b"], ["Terracota", "Laranjas", "#c1663e"], ["Cenoura", "Laranjas", "#e8762c"], ["Vitamina de Papaia", "Laranjas", "#e07b39"], ["Valentino", "Vermelhos", "#c1272d"], ["Vermelho-escarlate", "Vermelhos", "#d42b2b"], ["Rosa-vermelha", "Vermelhos", "#c93a4a"], ["Jaspe", "Vermelhos", "#a63d2f"], ["Flamboyant", "Vermelhos", "#e04a2a"], ["Suco de Framboesa", "Vermelhos", "#9e2a3c"], ["Vinho Tinto", "Vermelhos", "#6e1423"], ["Barro Vermelho", "Vermelhos", "#8f4a32"], ["Desejo", "Vermelhos", "#7f1d2d"], ["Romã", "Vermelhos", "#8e2434"], ["Rosa Giz", "Rosas", "#e8b4b8"], ["Rosa-bebê", "Rosas", "#f4c2c2"], ["Chuva de Pétalas", "Rosas", "#eeb7c5"], ["Rosa Pastel", "Rosas", "#f2c9d4"], ["Beijo-de-anjo", "Rosas", "#f0a8b8"], ["Purpurina", "Rosas", "#e88ca0"], ["Rosa Mangueira", "Rosas", "#e5638c"], ["Hibisco", "Rosas", "#d64570"], ["Dália-rosa", "Rosas", "#c94f7c"], ["Luxúria", "Rosas", "#b03060"], ["Rosa Vibrante", "Rosas", "#e83e8c"], ["Rosa-talco", "Rosas", "#e6c3c9"], ["Flor-de-Gerânio", "Roxos", "#b39ddb"], ["Maravilha", "Roxos", "#8e44ad"], ["Cravo-branco", "Roxos", "#e6ddf0"], ["Botão de Violeta", "Roxos", "#9b7ebd"], ["Suco de Uva", "Roxos", "#6c3483"], ["Roxo Profundo", "Roxos", "#4a235a"], ["Berinjela", "Roxos", "#4b2e4f"], ["Bala de Uva", "Roxos", "#7d3c98"], ["Vinho Quente", "Roxos", "#5e2750"], ["Roxo-vanguarda", "Roxos", "#6a1b9a"], ["Colar de Ametista", "Roxos", "#9575cd"], ["Céu Claro", "Azuis", "#a9cce3"], ["Oceano", "Azuis", "#1a5276"], ["Horizonte", "Azuis", "#7fb3d5"], ["Ilhas Gregas", "Azuis", "#5dade2"], ["Azul-Marinho", "Azuis", "#1b2a6b"], ["Imensidão Azul", "Azuis", "#2456a6"], ["Sol da Meia-noite", "Azuis", "#16213e"], ["Pirineus", "Azuis", "#5d7a99"], ["Magia Azul", "Azuis", "#2e5fa3"], ["Cor do Céu", "Azuis", "#87b5d9"], ["Céu de Inverno", "Azuis", "#b8c9d9"], ["Verde Piscina", "Verdes", "#48c9b0"], ["Trevo da Sorte", "Verdes", "#2e8b57"], ["Chá de Menta", "Verdes", "#a8d5ba"], ["Verde Ubatuba", "Verdes", "#1e6b4f"], ["Verde-Lavado", "Verdes", "#9db89a"], ["Verde-Trevo", "Verdes", "#3a7d44"], ["Cipó da Amazônia", "Verdes", "#4a6741"], ["Acelga", "Verdes", "#7a9a4d"], ["Tecelagem", "Verdes", "#8a9a5b"], ["Palha", "Neutros", "#e8dcc0"], ["Areia", "Neutros", "#d9c29a"], ["Algodão Egípcio", "Neutros", "#f1ead9"], ["Camurça", "Neutros", "#c8a97e"], ["Foto Antiga", "Neutros", "#b8a88f"], ["Marfim", "Neutros", "#f5efe0"], ["Doce de Leite", "Neutros", "#c99b6a"], ["Duna", "Neutros", "#d6c29a"], ["Papel Picado", "Neutros", "#e5ddc8"], ["Cabruca", "Neutros", "#6f4e37"], ["Calopsita", "Neutros", "#d8cf9e"], ["Branco-neve", "Brancos & Cinzas", "#fafafa"], ["Gelo", "Brancos & Cinzas", "#eef2f5"], ["Branco Gelo", "Brancos & Cinzas", "#e8edf0"], ["Crômio", "Brancos & Cinzas", "#9aa0a3"], ["Prata", "Brancos & Cinzas", "#c0c4c6"], ["Lâmina Afiada", "Brancos & Cinzas", "#7d8489"], ["Cinza Tecnológico", "Brancos & Cinzas", "#5a5e62"], ["Tempestade", "Brancos & Cinzas", "#4e5a66"]];
+    var FAMILIAS = [["Amarelos","#f2c230"],["Laranjas","#f08c3c"],["Vermelhos","#c1272d"],["Rosas","#e88ca0"],["Roxos","#8e44ad"],["Azuis","#2e5fa3"],["Verdes","#2e8b57"],["Neutros","#d9c29a"],["Brancos & Cinzas","#c0c4c6"]];
+    var familiaAtiva = "Amarelos";
+    var busca = "";
+    var grid = document.getElementById('pal-grid');
+    var chipsBox = document.getElementById('pal-familias');
+    var contagem = document.getElementById('pal-contagem');
+    var vazio = document.getElementById('pal-vazio');
+    var campoBusca = document.getElementById('pal-busca');
+    function normalizar(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function textoEscuro(hex) {
+      var r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+      return (0.299*r + 0.587*g + 0.114*b) > 150;
+    }
+    FAMILIAS.forEach(function (f) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pal-chip' + (f[0] === familiaAtiva ? ' ativo' : '');
+      b.dataset.familia = f[0];
+      var ponto = document.createElement('span');
+      ponto.className = 'pal-ponto';
+      ponto.style.background = f[1];
+      b.appendChild(ponto);
+      b.appendChild(document.createTextNode(f[0]));
+      b.addEventListener('click', function () {
+        familiaAtiva = f[0];
+        busca = '';
+        campoBusca.value = '';
+        var chips = chipsBox.querySelectorAll('.pal-chip');
+        for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('ativo', chips[i].dataset.familia === familiaAtiva);
+        render();
+      });
+      chipsBox.appendChild(b);
+    });
+    function escolher(cor, botao) {
+      document.getElementById('pal-escolhida-amostra').style.background = cor[2];
+      document.getElementById('pal-escolhida-nome').textContent = cor[0];
+      document.getElementById('pal-escolhida-familia').textContent = cor[1];
+      var botoes = grid.querySelectorAll('.pal-cor');
+      for (var i = 0; i < botoes.length; i++) botoes[i].classList.remove('selecionada');
+      if (botao) botao.classList.add('selecionada');
+    }
+    function render() {
+      var termo = normalizar(busca);
+      var lista = CORES.filter(function (c) {
+        if (termo) return normalizar(c[0]).indexOf(termo) !== -1;
+        return c[1] === familiaAtiva;
+      });
+      grid.innerHTML = '';
+      lista.forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pal-cor';
+        b.style.background = c[2];
+        b.style.color = textoEscuro(c[2]) ? '#0b1e3a' : '#ffffff';
+        b.setAttribute('aria-label', 'Cor ' + c[0] + ', família ' + c[1]);
+        var rotulo = document.createElement('span');
+        rotulo.textContent = c[0];
+        b.appendChild(rotulo);
+        b.addEventListener('click', function () { escolher(c, b); });
+        grid.appendChild(b);
+      });
+      vazio.style.display = lista.length ? 'none' : 'block';
+      contagem.textContent = termo
+        ? ('Mostrando ' + lista.length + (lista.length === 1 ? ' cor' : ' cores') + ' para “' + busca + '”')
+        : ('Mostrando ' + lista.length + ' cores de ' + familiaAtiva + ' — toque numa cor para ver em destaque');
+    }
+    campoBusca.addEventListener('input', function () { busca = campoBusca.value.trim(); render(); });
+    render();
+  })();
+  </script>
+</section>
+
 <section id="calculadora">
   <h2>Calculadora de tinta 🧮</h2>
   <p class="calc-intro">Coloque as medidas da parede e descubra quantas latas você precisa.</p>
